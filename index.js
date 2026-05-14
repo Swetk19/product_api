@@ -6,6 +6,10 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
+app.get('/', (req, res) => {
+    res.redirect('/products');
+});
+
 app.get('/products', (req, res) => {
     fs.readFile('./products.json', 'utf8', (err, data) => {
         if (err) {
@@ -18,5 +22,5 @@ app.get('/products', (req, res) => {
 });
 
 app.listen(PORT, () => {
-    console.log(`Server is running at http://localhost:${PORT}/products`);
+    console.log(`Server is running at http://localhost:${PORT}`);
 });
